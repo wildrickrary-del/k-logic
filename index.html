@@ -64,6 +64,17 @@
   summary:hover { color: var(--accent); }
   details ul { margin: 6px 0 0; padding-left: 20px; }
   details a { color: var(--accent); }
+  .gl { border-left: 1px solid var(--line); }
+  .note { color: var(--soft); font-size: 13px; margin: -6px 0 8px; }
+  .banner .key { background: #fff; color: var(--red); font-weight: 700; padding: 0 6px; border-radius: 3px; }
+  #t7 th, #t7 td { padding: 8px 6px; font-size: 14px; }
+  tr.tot td { background: #f3efe5; font-weight: 600; }
+  tr.tot td[rowspan] { font-weight: 400; }
+  .sub { color: var(--ink); font-weight: 600; font-size: 14px; margin: 14px 0 4px; padding-left: 8px; border-left: 3px solid var(--accent); line-height: 1.2; }
+  details[open] { margin: 8px 0 4px; padding: 2px 0 10px 16px; border-left: 2px solid var(--line); }
+  details[open] > summary { margin-left: -16px; padding-left: 14px; color: var(--accent); }
+  details p.fact { color: var(--ink); font-size: 14px; margin: 14px 0 4px; padding-left: 8px; border-left: 3px solid var(--accent); line-height: 1.2; }
+  details li { margin: 3px 0; }
   footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line); }
   @media (max-width: 720px) { main { padding: 20px 14px 48px; } .step { grid-template-columns: 44px minmax(0, 1fr); } .num { font-size: 34px; } .step > div:last-child { overflow-x: auto; } }
 </style>
@@ -72,7 +83,7 @@
 <main>
 <div class="banner">
   <div class="t">SP重点事项同步 12月18日</div>
-  <div class="s">数据截至 12-17（UTC+0 · 美元）</div>
+  <div class="s">对比范围：2026-08-01 至 10-01 新增的用户、开服的服　·　数据截至 12-17（UTC+0 · 美元）　·　<span class="key">红色</span>为结论所指的数字</div>
 </div>
 <header>
   <h1>结论：SP的K值低于W3，主因之一是低档（5美金以下）付费用户占比高</h1>
@@ -83,13 +94,14 @@
   <div>
     <div class="role">现象</div>
     <div class="say">K值：SP相比W3低</div>
-    <table>
-      <tr><th rowspan="2">游戏</th><th colspan="3">ROI</th><th colspan="2">K 值</th></tr>
-      <tr><th>第 7 日</th><th>第 30 日</th><th>第 120 日<sup>*</sup></th><th>K30/K7</th><th>K120/K30<sup>*</sup></th></tr>
-      <tr><td><b>SP</b></td><td>13.0%</td><td>33.1%</td><td>105.4%</td><td><b style="color:#c8281e">2.55</b></td><td><b style="color:#c8281e">2.55</b></td></tr>
-      <tr><td>W3(WarLine)</td><td>10.5%</td><td>31.0%</td><td>105.3%</td><td>2.94</td><td>2.97</td></tr>
-      <tr><td>ROK</td><td>12.6%</td><td>34.1%</td><td>88.1%</td><td>2.71</td><td>2.41</td></tr>
+    <table id="t1" class="eq">
+      <tr><th rowspan="2">游戏</th><th class="gl" colspan="3">ROI</th><th class="gl" colspan="2">K 值</th></tr>
+      <tr><th class="gl">第 7 日</th><th>第 30 日</th><th>第 120 日<sup>*</sup></th><th class="gl">K30/K7</th><th>K120/K30<sup>*</sup></th></tr>
+      <tr><td><b>SP</b></td><td class="gl">13.0%</td><td>33.1%</td><td>105.4%</td><td class="gl"><b style="color:#c8281e">2.55</b></td><td><b style="color:#c8281e">2.55</b></td></tr>
+      <tr><td>W3(WarLine)</td><td class="gl">10.5%</td><td>31.0%</td><td>105.3%</td><td class="gl">2.94</td><td>2.97</td></tr>
+      <tr><td>ROK</td><td class="gl">12.6%</td><td>34.1%</td><td>88.1%</td><td class="gl">2.71</td><td>2.41</td></tr>
     </table>
+    <p class="note">* 只用已满 120 天的 08-01 至 08-20 新增用户</p>
     <details id="d1b"><summary>三款 ROI 数值、范围与出处</summary>
       <table>
         <tr><th>游戏</th><th>第 1 日</th><th>第 7 日</th><th>第 30 日</th><th>第 60 日</th><th>第 90 日</th></tr>
@@ -113,11 +125,11 @@
     <div class="role">核心</div>
     <div class="say">付费留存：7到30的付费留存衰减速度明显高于W3</div>
     <table>
-      <tr><th rowspan="2">游戏</th><th rowspan="2">每服平均付费角色</th><th colspan="5">付费留存：开服第 N 天当天登录的比例</th><th rowspan="2">K30/K7</th><th rowspan="2">K90/K30</th></tr>
-      <tr><th>第 7 天</th><th>第 14 天</th><th>第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
-      <tr><td><b>SP</b></td><td>2,631</td><td>53.8%</td><td>33.4%</td><td><b>20.1%</b></td><td>12.1%</td><td>9.0%</td><td><b style="color:#c8281e">0.37</b></td><td><b style="color:#c8281e">0.44</b></td></tr>
-      <tr><td>W3(WarLine)</td><td>1,030</td><td>47.0%</td><td>32.3%</td><td>21.7%</td><td>14.1%</td><td>11.3%</td><td>0.46</td><td>0.51</td></tr>
-      <tr><td>ROK</td><td>3,397</td><td>63.2%</td><td>43.4%</td><td>27.4%</td><td>17.1%</td><td>12.4%</td><td>0.43</td><td>0.45</td></tr>
+      <tr><th rowspan="2">游戏</th><th rowspan="2">每服平均付费角色</th><th class="gl" colspan="5">付费留存：开服第 N 天当天登录的比例</th><th class="gl" rowspan="2">K30/K7</th><th rowspan="2">K90/K30</th></tr>
+      <tr><th class="gl">第 7 天</th><th>第 14 天</th><th>第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
+      <tr><td><b>SP</b></td><td>2,631</td><td class="gl">53.8%</td><td>33.4%</td><td>20.1%</td><td>12.1%</td><td>9.0%</td><td class="gl"><b style="color:#c8281e">0.37</b></td><td><b style="color:#c8281e">0.44</b></td></tr>
+      <tr><td>W3(WarLine)</td><td>1,030</td><td class="gl">47.0%</td><td>32.3%</td><td>21.7%</td><td>14.1%</td><td>11.3%</td><td class="gl">0.46</td><td>0.51</td></tr>
+      <tr><td>ROK</td><td>3,397</td><td class="gl">63.2%</td><td>43.4%</td><td>27.4%</td><td>17.1%</td><td>12.4%</td><td class="gl">0.43</td><td>0.45</td></tr>
     </table>
     <details id="d2a"><summary>范围与出处</summary>
       <ul>
@@ -146,42 +158,44 @@
       <tr><td><b>合计</b></td><td>100%</td><td><b>20.1%</b></td><td>100%</td><td><b>21.7%</b></td><td>100%</td><td><b>27.4%</b></td></tr>
     </table>
     <details id="d2b"><summary>完整分档表、范围与出处</summary>
+    <p class="sub">三款分档付费留存</p>
     <table>
       <tr><th>游戏</th><th>开服头 7 天付费金额</th><th>每服平均付费角色</th><th>占比</th><th>第 7 天</th><th>第 14 天</th><th>第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
-      <tr><td rowspan="6"><b>SP</b></td><td>0.99 美元</td><td>1,102</td><td>41.9%</td><td>43.9%</td><td>23.7%</td><td><b>12.2%</b></td><td>6.6%</td><td>4.7%</td></tr>
-      <tr><td>1~4.99 美元</td><td>753</td><td>28.6%</td><td>53.7%</td><td>33.0%</td><td><b style="color:#c8281e">19.5%</b></td><td>11.4%</td><td>8.0%</td></tr>
-      <tr><td>5~20 美元</td><td>496</td><td>18.8%</td><td>61.0%</td><td>40.1%</td><td><b>25.8%</b></td><td>15.8%</td><td>11.7%</td></tr>
-      <tr><td>20~50 美元</td><td>154</td><td>5.9%</td><td>75.5%</td><td>54.7%</td><td><b>37.0%</b></td><td>23.7%</td><td>18.4%</td></tr>
-      <tr><td>50 美元以上</td><td>126</td><td>4.8%</td><td>86.7%</td><td>68.8%</td><td><b>49.6%</b></td><td>34.8%</td><td>27.5%</td></tr>
-      <tr><td><b>合计</b></td><td><b>2,631</b></td><td><b>100%</b></td><td><b>53.8%</b></td><td><b>33.4%</b></td><td><b>20.1%</b></td><td><b>12.1%</b></td><td><b>9.0%</b></td></tr>
-      <tr><td rowspan="6"><b>W3</b></td><td>0.99 美元</td><td>295</td><td>28.7%</td><td>23.3%</td><td>12.7%</td><td><b>7.2%</b></td><td>4.2%</td><td>3.1%</td></tr>
-      <tr><td>1~4.99 美元</td><td>302</td><td>29.3%</td><td>49.9%</td><td>33.3%</td><td><b>21.6%</b></td><td>13.7%</td><td>10.8%</td></tr>
-      <tr><td>5~20 美元</td><td>280</td><td>27.2%</td><td>54.7%</td><td>38.1%</td><td><b>25.5%</b></td><td>16.3%</td><td>13.0%</td></tr>
-      <tr><td>20~50 美元</td><td>86</td><td>8.4%</td><td>68.1%</td><td>52.2%</td><td><b>38.0%</b></td><td>25.7%</td><td>20.8%</td></tr>
-      <tr><td>50 美元以上</td><td>66</td><td>6.4%</td><td>79.7%</td><td>64.8%</td><td><b>50.1%</b></td><td>35.4%</td><td>29.1%</td></tr>
-      <tr><td><b>合计</b></td><td><b>1,030</b></td><td><b>100%</b></td><td><b>47.0%</b></td><td><b>32.3%</b></td><td><b>21.7%</b></td><td><b>14.1%</b></td><td><b>11.3%</b></td></tr>
-      <tr><td rowspan="6"><b>ROK</b></td><td>0.99 美元</td><td>1,473</td><td>43.3%</td><td>46.6%</td><td>27.0%</td><td><b>13.9%</b></td><td>7.4%</td><td>4.7%</td></tr>
-      <tr><td>1~4.99 美元</td><td>635</td><td>18.7%</td><td>68.6%</td><td>45.8%</td><td><b>27.5%</b></td><td>15.9%</td><td>10.6%</td></tr>
-      <tr><td>5~20 美元</td><td>698</td><td>20.5%</td><td>72.6%</td><td>52.1%</td><td><b>33.4%</b></td><td>20.5%</td><td>14.4%</td></tr>
-      <tr><td>20~50 美元</td><td>282</td><td>8.3%</td><td>83.7%</td><td>65.0%</td><td><b>46.3%</b></td><td>31.0%</td><td>23.3%</td></tr>
-      <tr><td>50 美元以上</td><td>310</td><td>9.1%</td><td>91.2%</td><td>77.5%</td><td><b>61.1%</b></td><td>45.9%</td><td>37.0%</td></tr>
-      <tr><td><b>合计</b></td><td><b>3,397</b></td><td><b>100%</b></td><td><b>63.2%</b></td><td><b>43.4%</b></td><td><b>27.4%</b></td><td><b>17.1%</b></td><td><b>12.4%</b></td></tr>
+      <tr><td rowspan="6"><b>SP</b></td><td>0.99 美元</td><td>1,102</td><td>41.9%</td><td>43.9%</td><td>23.7%</td><td>12.2%</td><td>6.6%</td><td>4.7%</td></tr>
+      <tr><td>1~4.99 美元</td><td>753</td><td>28.6%</td><td>53.7%</td><td>33.0%</td><td>19.5%</td><td>11.4%</td><td>8.0%</td></tr>
+      <tr><td>5~20 美元</td><td>496</td><td>18.8%</td><td>61.0%</td><td>40.1%</td><td>25.8%</td><td>15.8%</td><td>11.7%</td></tr>
+      <tr><td>20~50 美元</td><td>154</td><td>5.9%</td><td>75.5%</td><td>54.7%</td><td>37.0%</td><td>23.7%</td><td>18.4%</td></tr>
+      <tr><td>50 美元以上</td><td>126</td><td>4.8%</td><td>86.7%</td><td>68.8%</td><td>49.6%</td><td>34.8%</td><td>27.5%</td></tr>
+      <tr class="tot"><td>合计</td><td>2,631</td><td>100%</td><td>53.8%</td><td>33.4%</td><td>20.1%</td><td>12.1%</td><td>9.0%</td></tr>
+      <tr><td rowspan="6"><b>W3</b></td><td>0.99 美元</td><td>295</td><td>28.7%</td><td>23.3%</td><td>12.7%</td><td>7.2%</td><td>4.2%</td><td>3.1%</td></tr>
+      <tr><td>1~4.99 美元</td><td>302</td><td>29.3%</td><td>49.9%</td><td>33.3%</td><td>21.6%</td><td>13.7%</td><td>10.8%</td></tr>
+      <tr><td>5~20 美元</td><td>280</td><td>27.2%</td><td>54.7%</td><td>38.1%</td><td>25.5%</td><td>16.3%</td><td>13.0%</td></tr>
+      <tr><td>20~50 美元</td><td>86</td><td>8.4%</td><td>68.1%</td><td>52.2%</td><td>38.0%</td><td>25.7%</td><td>20.8%</td></tr>
+      <tr><td>50 美元以上</td><td>66</td><td>6.4%</td><td>79.7%</td><td>64.8%</td><td>50.1%</td><td>35.4%</td><td>29.1%</td></tr>
+      <tr class="tot"><td>合计</td><td>1,030</td><td>100%</td><td>47.0%</td><td>32.3%</td><td>21.7%</td><td>14.1%</td><td>11.3%</td></tr>
+      <tr><td rowspan="6"><b>ROK</b></td><td>0.99 美元</td><td>1,473</td><td>43.3%</td><td>46.6%</td><td>27.0%</td><td>13.9%</td><td>7.4%</td><td>4.7%</td></tr>
+      <tr><td>1~4.99 美元</td><td>635</td><td>18.7%</td><td>68.6%</td><td>45.8%</td><td>27.5%</td><td>15.9%</td><td>10.6%</td></tr>
+      <tr><td>5~20 美元</td><td>698</td><td>20.5%</td><td>72.6%</td><td>52.1%</td><td>33.4%</td><td>20.5%</td><td>14.4%</td></tr>
+      <tr><td>20~50 美元</td><td>282</td><td>8.3%</td><td>83.7%</td><td>65.0%</td><td>46.3%</td><td>31.0%</td><td>23.3%</td></tr>
+      <tr><td>50 美元以上</td><td>310</td><td>9.1%</td><td>91.2%</td><td>77.5%</td><td>61.1%</td><td>45.9%</td><td>37.0%</td></tr>
+      <tr class="tot"><td>合计</td><td>3,397</td><td>100%</td><td>63.2%</td><td>43.4%</td><td>27.4%</td><td>17.1%</td><td>12.4%</td></tr>
     </table>
-    <p class="lead" style="margin:18px 0 6px"><b>各档 ROI 与 K 值</b></p>
+    <p class="sub">各档 ROI 与 K 值(SP 对 W3)</p>
     <table>
-      <tr><th>游戏</th><th>第一周付费金额</th><th>第 7 日 ROI</th><th>第 30 日 ROI</th><th>第 120 日 ROI<sup>*</sup></th><th>K30/K7</th><th>K120/K30<sup>*</sup></th></tr>
-      <tr><td rowspan="6"><b>SP</b></td><td>0.99 美元</td><td>0.3%</td><td>0.8%</td><td>1.3%</td><td>2.33</td><td>2.79</td></tr>
-      <tr><td>1~4.99 美元</td><td>1.0%</td><td>2.2%</td><td>7.7%</td><td>2.18</td><td>2.50</td></tr>
-      <tr><td>5~20 美元</td><td>1.9%</td><td>4.3%</td><td>11.6%</td><td>2.23</td><td>2.24</td></tr>
-      <tr><td>20~50 美元</td><td>1.8%</td><td>4.2%</td><td>13.2%</td><td>2.32</td><td>2.41</td></tr>
-      <tr><td>50 美元以上</td><td>7.9%</td><td>20.0%</td><td>59.9%</td><td>2.54</td><td>2.42</td></tr>
-      <tr><td><b>合计</b></td><td><b>13.0%</b></td><td><b>31.4%</b></td><td><b>93.8%</b></td><td><b>2.43</b></td><td><b>2.41</b></td></tr>
-      <tr><td rowspan="6"><b>W3</b></td><td>0.99 美元</td><td>0.1%</td><td>0.3%</td><td>0.9%</td><td>2.33</td><td>2.77</td></tr>
-      <tr><td>1~4.99 美元</td><td>0.7%</td><td>1.5%</td><td>5.7%</td><td>2.21</td><td>3.31</td></tr>
-      <tr><td>5~20 美元</td><td>1.5%</td><td>3.7%</td><td>13.4%</td><td>2.36</td><td>3.20</td></tr>
-      <tr><td>20~50 美元</td><td>1.5%</td><td>3.8%</td><td>14.2%</td><td>2.63</td><td>3.16</td></tr>
-      <tr><td>50 美元以上</td><td>6.7%</td><td>20.0%</td><td>55.2%</td><td>2.99</td><td>2.46</td></tr>
-      <tr><td><b>合计</b></td><td><b>10.5%</b></td><td><b>29.3%</b></td><td><b>89.5%</b></td><td><b>2.79</b></td><td><b>2.70</b></td></tr>
+      <tr><th rowspan="2">游戏</th><th rowspan="2">第一周付费金额</th><th colspan="3" class="gl">ROI(该档付费 ÷ 全部广告消耗)</th><th colspan="2" class="gl">K 值</th></tr>
+      <tr><th class="gl">第 7 日</th><th>第 30 日</th><th>第 120 日<sup>*</sup></th><th class="gl">K30/K7</th><th>K120/K30<sup>*</sup></th></tr>
+      <tr><td rowspan="6"><b>SP</b></td><td>0.99 美元</td><td class="gl">0.3%</td><td>0.8%</td><td>1.3%</td><td class="gl">2.33</td><td>2.79</td></tr>
+      <tr><td>1~4.99 美元</td><td class="gl">1.0%</td><td>2.2%</td><td>7.7%</td><td class="gl">2.18</td><td>2.50</td></tr>
+      <tr><td>5~20 美元</td><td class="gl">1.9%</td><td>4.3%</td><td>11.6%</td><td class="gl">2.23</td><td>2.24</td></tr>
+      <tr><td>20~50 美元</td><td class="gl">1.8%</td><td>4.2%</td><td>13.2%</td><td class="gl">2.32</td><td>2.41</td></tr>
+      <tr><td>50 美元以上</td><td class="gl">7.9%</td><td>20.0%</td><td>59.9%</td><td class="gl">2.54</td><td>2.42</td></tr>
+      <tr class="tot"><td><b>合计</b></td><td class="gl"><b>13.0%</b></td><td><b>31.4%</b></td><td><b>93.8%</b></td><td class="gl"><b>2.43</b></td><td><b>2.41</b></td></tr>
+      <tr><td rowspan="6"><b>W3</b></td><td>0.99 美元</td><td class="gl">0.1%</td><td>0.3%</td><td>0.9%</td><td class="gl">2.33</td><td>2.77</td></tr>
+      <tr><td>1~4.99 美元</td><td class="gl">0.7%</td><td>1.5%</td><td>5.7%</td><td class="gl">2.21</td><td>3.31</td></tr>
+      <tr><td>5~20 美元</td><td class="gl">1.5%</td><td>3.7%</td><td>13.4%</td><td class="gl">2.36</td><td>3.20</td></tr>
+      <tr><td>20~50 美元</td><td class="gl">1.5%</td><td>3.8%</td><td>14.2%</td><td class="gl">2.63</td><td>3.16</td></tr>
+      <tr><td>50 美元以上</td><td class="gl">6.7%</td><td>20.0%</td><td>55.2%</td><td class="gl">2.99</td><td>2.46</td></tr>
+      <tr class="tot"><td><b>合计</b></td><td class="gl"><b>10.5%</b></td><td><b>29.3%</b></td><td><b>89.5%</b></td><td class="gl"><b>2.79</b></td><td><b>2.70</b></td></tr>
     </table>
       <ul>
         <li>范围：2026-08-01 至 10-01 开服的服，按开服头 7 天累计付费金额分档；第 90 天只用已满 90 天的服；初步。</li>
@@ -228,7 +242,7 @@
     <div class="role">分计费点</div>
     <div class="say">4.99、9.99、19.99 美元计费点：SP 对 W3</div>
     <table>
-      <tr><th style="white-space:nowrap">计费点(美元)</th><th style="white-space:nowrap">SP 买过</th><th>SP 前两款</th><th style="white-space:nowrap">W3 买过</th><th>W3 前两款</th></tr>
+      <tr><th style="white-space:nowrap">计费点(美元)</th><th style="white-space:nowrap">SP 买过</th><th style="text-align:left">SP 前两款</th><th style="white-space:nowrap">W3 买过</th><th style="text-align:left">W3 前两款</th></tr>
       <tr><td><b>4.99</b></td><td>28.3%</td><td style="text-align:left;white-space:nowrap">每日特惠 12.8%、月卡 8.1%</td><td><b style="color:#c8281e">47.0%</b></td><td style="text-align:left;white-space:nowrap"><b style="color:#c8281e">通行证一档 38.7%</b>、小月卡 11.4%</td></tr>
       <tr><td><b>9.99</b></td><td>9.4%</td><td style="text-align:left;white-space:nowrap">VIP2 礼包 4.2%、通行证 2.7%</td><td><b style="color:#c8281e">14.9%</b></td><td style="text-align:left;white-space:nowrap">建造队列 6.8%、通行证 6.2%</td></tr>
       <tr><td><b>19.99</b></td><td>4.8%</td><td style="text-align:left;white-space:nowrap">VIP3 礼包 2.5%、影子基金 2.1%</td><td><b style="color:#c8281e">6.7%</b></td><td style="text-align:left;white-space:nowrap">通行证二档 2.8%、VIP 礼包 2.2%</td></tr>
@@ -316,7 +330,7 @@
   <div>
     <div class="role">探讨</div>
     <div class="say" style="white-space:nowrap">部分商业化同时承载活跃、留存与长期目标</div>
-    <table>
+    <table id="t7">
       <tr><th>类别</th><th>形式参考</th><th>买后玩家要做什么</th><th>预期影响的时段</th><th>SP是否有提升空间</th></tr>
       <tr><td style="white-space:nowrap">一次到账</td><td style="white-space:nowrap">每日特惠、货币直购、商城礼包</td><td style="white-space:nowrap">无</td><td style="white-space:nowrap">不影响留存</td><td style="white-space:nowrap">空间小</td></tr>
       <tr><td style="white-space:nowrap">按进度和活跃兑现</td><td style="white-space:nowrap">通行证等各类形式</td><td style="white-space:nowrap">完成任务、升级才能领</td><td style="white-space:nowrap">通行证有效期内</td><td style="white-space:nowrap"><b style="color:#c8281e">有</b></td></tr>
@@ -331,6 +345,7 @@
     <ul>
       <li>2026-12-19 01:10　第 6 环改为同为 4.99 美元买家、按礼包分组的对比。</li>
       <li>2026-12-18 15:48　第 3 环折叠内加入 SP、W3 各档 ROI 与 K 值表。</li>
+      <li>2026-12-18 15:53　核对各表时间范围；统一分组线、合计行、折叠样式与红色用法，标题栏写明对比范围。</li>
       <li>2026-12-19 00:30　全页版式统一(表头底色、内容居中、分组线)；第 7 环表按新稿更新。</li>
       <li>2026-12-18 23:30　新增第 5 环分计费点对比、第 7 环展望；第 3 环加入 ROK。</li>
       <li>2026-12-18 22:20　新增第 4 环「计费点分布」；删去两句 K 值对比与版本时间。</li>
