@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP K 值汇报逻辑</title>
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --ink: #1f2421;
+    --soft: #6b716c;
+    --line: #d9d3c5;
+    --accent: #0f5c4d;
+    --warn: #a4471c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65; font-size: 16px;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 36px 28px 60px; }
+  header h1 { font-size: 26px; font-weight: 600; margin: 0; display: inline-block; }
+  .ver { margin-left: 14px; color: var(--warn); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .lead { color: var(--soft); margin: 6px 0 0; font-size: 14px; }
+
+  .step { display: grid; grid-template-columns: 84px 1fr; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .num { font-size: 54px; font-weight: 200; line-height: 1; color: var(--line); }
+  .role { font-size: 13px; letter-spacing: .2em; color: var(--soft); }
+  .say { font-size: 24px; font-weight: 600; margin: 2px 0 12px; text-wrap: balance; }
+  .step.key .say { color: var(--accent); }
+  .step.key .num { color: var(--accent); }
+  .fact { margin: 0 0 8px; }
+  .fact b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 12px; padding: 0 7px; border: 1px solid var(--line); color: var(--soft); margin-right: 8px; vertical-align: 2px; }
+  .tag.gap { border-color: var(--warn); color: var(--warn); }
+
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+  th { font-weight: 500; font-size: 13px; color: var(--soft); }
+  th:first-child, td:first-child { text-align: left; }
+
+  .measure { margin-top: 16px; }
+  .measure .say { font-size: 20px; margin-bottom: 6px; }
+  .measure .idx { color: var(--accent); margin-right: 6px; }
+
+  details { margin-top: 6px; font-size: 14px; color: var(--soft); }
+  summary { cursor: pointer; width: fit-content; }
+  details ul { margin: 6px 0 0; padding-left: 20px; }
+  footer { margin-top: 48px; }
+  table.tiers { font-size: 14px; }
+  table.tiers th, table.tiers td { padding: 4px 8px; }
+  table.tiers td:first-child, table.tiers th:first-child { text-align: center; }
+  table.tiers td.g { border-right: 1px solid var(--line); font-size: 16px; }
+  table.tiers tr.hl td:not(.g) { background: #fbe9df; color: var(--warn); font-weight: 600; }
+  table.tiers tr.sum td { font-weight: 600; border-bottom: 2px solid var(--soft); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>SP K 值汇报逻辑</h1><span class="ver">版本 2026-12-18 20:50</span>
+  <p class="lead">大字为主逻辑原话，其下为已有数据，均为初步；对照产品 W3 为公司 6 月上线的 WarLine。</p>
+</header>
+<section class="step key">
+  <div class="num"></div>
+  <div>
+    <div class="role">PART1 结论</div>
+    <div class="say">SP的K值较W3低，核心原因之一是付费用户中低档位付费用户（低于5美金）占比高</div>
+  </div>
+</section>
+
+
+<section class="step">
+  <div class="num">1</div>
+  <div>
+    <div class="role">现象</div>
+    <div class="say">K值：SP相比W3低，增长能力有提升空间</div>
+    <p class="fact">K30/K7 <b>2.55对2.94</b>，K120/K30 <b>2.55对2.97</b>。</p>
+    <table>
+      <tr><th rowspan="2">游戏</th><th colspan="3">ROI</th><th colspan="2">K 值</th></tr>
+      <tr><th>第 7 日</th><th>第 30 日</th><th>第 120 日<sup>*</sup></th><th>K30/K7</th><th>K120/K30<sup>*</sup></th></tr>
+      <tr><td><b>SP</b></td><td>13.0%</td><td>33.1%</td><td>105.4%</td><td><b style="color:#c8281e">2.55</b></td><td><b style="color:#c8281e">2.55</b></td></tr>
+      <tr><td>W3(WarLine)</td><td>10.5%</td><td>31.0%</td><td>105.3%</td><td>2.94</td><td>2.97</td></tr>
+      <tr><td>ROK</td><td>12.6%</td><td>34.1%</td><td>88.1%</td><td>2.71</td><td>2.41</td></tr>
+    </table>
+    <details id="d1b"><summary>三款 ROI 数值、范围与出处</summary>
+      <table>
+        <tr><th>游戏</th><th>第 1 日</th><th>第 7 日</th><th>第 30 日</th><th>第 60 日</th><th>第 90 日</th></tr>
+        <tr><td>SP</td><td>2.8%</td><td>13.0%</td><td>33.1%</td><td>53.9%</td><td>74.4%</td></tr>
+        <tr><td>W3(WarLine)</td><td>2.3%</td><td>10.5%</td><td>31.0%</td><td>53.3%</td><td>78.6%</td></tr>
+        <tr><td>ROK</td><td>2.3%</td><td>12.6%</td><td>34.1%</td><td>53.8%</td><td>70.0%</td></tr>
+      </table>
+      <ul>
+        <li>ROI = 第 N 日累计税后收入 ÷ 广告消耗；收入含自然量与回流用户，全部平台，国际服(W3 为国际服官服)。</li>
+        <li>页面上方合并表：第 7 日、第 30 日、K30/K7 为 2026-08-01 至 10-01 新增的用户；带 * 的第 120 日与 K120/K30 只有 08-01 至 08-20 新增的用户已满 120 天，用这一批计算。</li>
+        <li>本折叠表范围：2026-08-01 至 10-01 新增的用户。第 90 日 ROI 只用已满 90 天的 08-01 至 09-19 新增。</li>
+        <li>数据为 2026-12-18 取数，初步，未经独立重算。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="step key">
+  <div class="num">2</div>
+  <div>
+    <div class="role">核心</div>
+    <div class="say">付费留存：7到30的付费留存衰减速度明显高于W3</div>
+    <p class="fact">K30/K7 <b>0.37对0.46</b>，K90/K30 <b>0.44对0.51</b>。</p>
+    <table>
+      <tr><th rowspan="2">游戏</th><th rowspan="2">每服平均付费角色</th><th colspan="5">付费留存：开服第 N 天当天登录的比例</th><th rowspan="2">K30/K7</th><th rowspan="2">K90/K30</th></tr>
+      <tr><th>第 7 天</th><th>第 14 天</th><th>第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
+      <tr><td><b>SP</b></td><td>2,631</td><td>53.8%</td><td>33.4%</td><td><b>20.1%</b></td><td>12.1%</td><td>9.0%</td><td><b style="color:#c8281e">0.37</b></td><td><b style="color:#c8281e">0.44</b></td></tr>
+      <tr><td>W3(WarLine)</td><td>1,030</td><td>47.0%</td><td>32.3%</td><td>21.7%</td><td>14.1%</td><td>11.3%</td><td>0.46</td><td>0.51</td></tr>
+      <tr><td>ROK</td><td>3,397</td><td>63.2%</td><td>43.4%</td><td>27.4%</td><td>17.1%</td><td>12.4%</td><td>0.43</td><td>0.45</td></tr>
+    </table>
+    <details id="d2a"><summary>范围与出处</summary>
+      <ul>
+        <li>付费留存：开服头 7 天付过费的角色，在开服第 N 天当天登录的比例，按头 7 天所购商品的美元标价合计分档；只用开服满 N 天的服，各服人数相加后相除。</li>
+        <li>范围：2026-08-01 至 10-01 开服的服(SP 38 个、W3 107 个、ROK 42 个)，数据到 2026-12-16；第 90 天与 K90/K30 只用已满 90 天的服(31、83、34 个)；初步。</li>
+        <li>出处：服务器生态专项《第 7 天付费人数》的逐服结果，按开服日期重新汇总，未新取数。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="step">
+  <div class="num">3</div>
+  <div>
+    <div class="role">分档</div>
+    <div class="say">分档付费留存：SP低档位付费用户占比高，拉低整体付费留存</div>
+    <p class="fact"><b>次结论：同一付费档位下，SP的付费30留并不比W3低</b></p>
+    <table>
+      <tr><th rowspan="2">开服头 7 天付费金额</th><th colspan="2">SP</th><th colspan="2">W3</th></tr>
+      <tr><th>人数占比</th><th>第 30 天付费留存</th><th>人数占比</th><th>第 30 天付费留存</th></tr>
+      <tr><td>0.99 美元</td><td><b style="color:#c8281e">41.9%</b></td><td>12.2%</td><td><b style="color:#c8281e">28.7%</b></td><td>7.2%</td></tr>
+      <tr><td>1~4.99 美元</td><td>28.6%</td><td>19.5%</td><td>29.3%</td><td>21.6%</td></tr>
+      <tr><td>5~20 美元</td><td><b style="color:#c8281e">18.8%</b></td><td>25.8%</td><td><b style="color:#c8281e">27.2%</b></td><td>25.5%</td></tr>
+      <tr><td>20~50 美元</td><td>5.9%</td><td>37.0%</td><td>8.4%</td><td>38.0%</td></tr>
+      <tr><td>50 美元以上</td><td>4.8%</td><td>49.6%</td><td>6.4%</td><td>50.1%</td></tr>
+      <tr><td><b>合计</b></td><td>100%</td><td><b>20.1%</b></td><td>100%</td><td><b>21.7%</b></td></tr>
+    </table>
+    <details id="d2b"><summary>完整分档表、范围与出处</summary>
+    <table>
+      <tr><th>游戏</th><th>开服头 7 天付费金额</th><th>每服平均付费角色</th><th>占比</th><th>第 7 天</th><th>第 14 天</th><th>第 30 天</th><th>第 60 天</th><th>第 90 天</th></tr>
+      <tr><td rowspan="6"><b>SP</b></td><td>0.99 美元</td><td>1,102</td><td>41.9%</td><td>43.9%</td><td>23.7%</td><td><b>12.2%</b></td><td>6.6%</td><td>4.7%</td></tr>
+      <tr><td>1~4.99 美元</td><td>753</td><td>28.6%</td><td>53.7%</td><td>33.0%</td><td><b style="color:#c8281e">19.5%</b></td><td>11.4%</td><td>8.0%</td></tr>
+      <tr><td>5~20 美元</td><td>496</td><td>18.8%</td><td>61.0%</td><td>40.1%</td><td><b>25.8%</b></td><td>15.8%</td><td>11.7%</td></tr>
+      <tr><td>20~50 美元</td><td>154</td><td>5.9%</td><td>75.5%</td><td>54.7%</td><td><b>37.0%</b></td><td>23.7%</td><td>18.4%</td></tr>
+      <tr><td>50 美元以上</td><td>126</td><td>4.8%</td><td>86.7%</td><td>68.8%</td><td><b>49.6%</b></td><td>34.8%</td><td>27.5%</td></tr>
+      <tr><td><b>合计</b></td><td><b>2,631</b></td><td><b>100%</b></td><td><b>53.8%</b></td><td><b>33.4%</b></td><td><b>20.1%</b></td><td><b>12.1%</b></td><td><b>9.0%</b></td></tr>
+      <tr><td rowspan="6"><b>W3</b></td><td>0.99 美元</td><td>295</td><td>28.7%</td><td>23.3%</td><td>12.7%</td><td><b>7.2%</b></td><td>4.2%</td><td>3.1%</td></tr>
+      <tr><td>1~4.99 美元</td><td>302</td><td>29.3%</td><td>49.9%</td><td>33.3%</td><td><b>21.6%</b></td><td>13.7%</td><td>10.8%</td></tr>
+      <tr><td>5~20 美元</td><td>280</td><td>27.2%</td><td>54.7%</td><td>38.1%</td><td><b>25.5%</b></td><td>16.3%</td><td>13.0%</td></tr>
+      <tr><td>20~50 美元</td><td>86</td><td>8.4%</td><td>68.1%</td><td>52.2%</td><td><b>38.0%</b></td><td>25.7%</td><td>20.8%</td></tr>
+      <tr><td>50 美元以上</td><td>66</td><td>6.4%</td><td>79.7%</td><td>64.8%</td><td><b>50.1%</b></td><td>35.4%</td><td>29.1%</td></tr>
+      <tr><td><b>合计</b></td><td><b>1,030</b></td><td><b>100%</b></td><td><b>47.0%</b></td><td><b>32.3%</b></td><td><b>21.7%</b></td><td><b>14.1%</b></td><td><b>11.3%</b></td></tr>
+      <tr><td rowspan="6"><b>ROK</b></td><td>0.99 美元</td><td>1,473</td><td>43.3%</td><td>46.6%</td><td>27.0%</td><td><b>13.9%</b></td><td>7.4%</td><td>4.7%</td></tr>
+      <tr><td>1~4.99 美元</td><td>635</td><td>18.7%</td><td>68.6%</td><td>45.8%</td><td><b>27.5%</b></td><td>15.9%</td><td>10.6%</td></tr>
+      <tr><td>5~20 美元</td><td>698</td><td>20.5%</td><td>72.6%</td><td>52.1%</td><td><b>33.4%</b></td><td>20.5%</td><td>14.4%</td></tr>
+      <tr><td>20~50 美元</td><td>282</td><td>8.3%</td><td>83.7%</td><td>65.0%</td><td><b>46.3%</b></td><td>31.0%</td><td>23.3%</td></tr>
+      <tr><td>50 美元以上</td><td>310</td><td>9.1%</td><td>91.2%</td><td>77.5%</td><td><b>61.1%</b></td><td>45.9%</td><td>37.0%</td></tr>
+      <tr><td><b>合计</b></td><td><b>3,397</b></td><td><b>100%</b></td><td><b>63.2%</b></td><td><b>43.4%</b></td><td><b>27.4%</b></td><td><b>17.1%</b></td><td><b>12.4%</b></td></tr>
+    </table>
+      <ul>
+        <li>范围：2026-08-01 至 10-01 开服的服，按开服头 7 天累计付费金额分档；第 90 天只用已满 90 天的服；初步。</li>
+        <li>出处：服务器生态专项《第 7 天付费人数》的分档结果，按开服日期重新汇总，未新取数。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <details id="log"><summary>更新记录</summary>
+    <ul>
+      <li>2026-12-18 20:50　页首新增「PART1 结论」。</li>
+      <li>2026-12-18 20:45　删去原因、措施两环。</li>
+      <li>2026-12-18 19:50　第 3 环改为 SP 对 W3 的精简表，完整分档表收进折叠。</li>
+      <li>2026-12-18 19:40　新增第 3 环「分档位付费留存」；原因、措施两环的数据统一为 2026-08-01 至 10-01。</li>
+      <li>2026-12-18 19:20　两张表中 SP 的 K 值标红。</li>
+      <li>2026-12-18 19:05　现象、核心两环的时间段统一为 2026-08-01 至 10-01。</li>
+      <li>2026-12-18 18:35　核心大字改为"付费留存：7到30的付费留存衰减速度明显高于W3"。</li>
+      <li>2026-12-18 18:30　付费留存表加入 K90/K30 一列。</li>
+      <li>2026-12-18 18:25　现象大字改为"K值：SP相比W3低，增长能力有提升空间"。</li>
+      <li>2026-12-18 18:10　现象、核心两环的结论句统一为"K 值：SP 相比 W3 低""付费留存：SP 相比 W3 低"。</li>
+      <li>2026-12-18 18:00　核心一环的结论句精简。</li>
+      <li>2026-12-18 17:55　付费留存表该列表头改为 K30/K7。</li>
+      <li>2026-12-18 17:50　付费留存表加入"第 30 天 ÷ 第 7 天"一列。</li>
+      <li>2026-12-18 17:40　核心一环换为三款付费留存合计表(第 7、14、30、60、90 天)；原因一环的表述相应更正。</li>
+      <li>2026-12-18 17:10　新增第 2 环"核心：付费留存"；原因、措施顺延为第 3、4 环，原因补入同金额档付费留存。</li>
+      <li>2026-12-18 16:55　现象的结论句精简，改用 K30/K7、K120/K30。</li>
+      <li>2026-12-18 16:45　K 值两列表头改为 K30/K7、K120/K30。</li>
+      <li>2026-12-18 16:35　现象改为"SP K 值相比 W3 低"。</li>
+      <li>2026-12-18 16:25　删去留存表。</li>
+      <li>2026-12-18 16:15　删去逐日 ROI 曲线及其说明、留存结论句，保留留存表。</li>
+      <li>2026-12-18 16:00　ROI 曲线下方加入三款 30 天内留存。</li>
+      <li>2026-12-18 15:40　ROI 折线图换为第 1 至 78 日逐日曲线。</li>
+      <li>2026-12-18 15:15　对比去掉 PGame，保留 SP、W3、ROK 三款。</li>
+      <li>2026-12-18 15:00　ROI 第 7、30、120 日与两段 K 值(第 30 日 ÷ 第 7 日、第 120 日 ÷ 第 30 日)合并为一张表。</li>
+      <li>2026-12-18 14:40　K 值拆为"第 30 日 ÷ 第 7 日""第 90 日 ÷ 第 30 日"两段。</li>
+      <li>2026-12-18 14:20　现象一环加入四款游戏 ROI 对比(第 1、7、30、60、90 日)。</li>
+      <li>2026-12-18 13:45　首版：记录结论与两条措施，附已有数据。</li>
+    </ul>
+  </details>
+</footer>
+</main>
+
+<script>
+// 文件有改动才重载，并保留已展开的折叠项
+(function () {
+  var KEY = 'klogic-open';
+  try {
+    JSON.parse(sessionStorage.getItem(KEY) || '[]').forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.open = true;
+    });
+  } catch (e) {}
+  document.querySelectorAll('details[id]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var ids = Array.prototype.map.call(document.querySelectorAll('details[id][open]'), function (x) { return x.id; });
+      sessionStorage.setItem(KEY, JSON.stringify(ids));
+    });
+  });
+  if (location.protocol.indexOf('http') !== 0) return;
+  var last = null;
+  setInterval(function () {
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var m = r.headers.get('Last-Modified');
+      if (last && m && m !== last) location.reload();
+      last = m || last;
+    }).catch(function () {});
+  }, 2000);
+})();
+</script>
+</body>
+</html>
