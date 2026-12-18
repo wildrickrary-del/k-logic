@@ -12,55 +12,67 @@
     --line: #d9d3c5;
     --accent: #0f5c4d;
     --warn: #a4471c;
+    --red: #c8281e;
+    --head: #ece7db;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--paper); color: var(--ink);
     font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-    line-height: 1.65; font-size: 16px;
+    line-height: 1.6; font-size: 16px;
   }
-  main { max-width: 920px; margin: 0 auto; padding: 36px 28px 60px; }
-  header h1 { font-size: 26px; font-weight: 600; margin: 0; display: inline-block; }
-  .ver { margin-left: 14px; color: var(--warn); font-size: 14px; font-variant-numeric: tabular-nums; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 32px 64px; }
+
+  .banner { background: linear-gradient(135deg, #8f989c, #b9c0c3 55%, #a3abaf); border-radius: 8px; padding: 18px 26px; color: #fff; }
+  .banner .t { font-size: 25px; font-weight: 700; letter-spacing: .5px; }
+  .banner .s { font-size: 14px; margin-top: 6px; opacity: .95; }
+
+  header { margin-top: 40px; padding: 14px 0 0; border-top: 3px solid var(--ink); }
+  header h1 { font-size: 23px; font-weight: 700; margin: 0; line-height: 1.45; color: var(--accent); text-wrap: balance; }
   .lead { color: var(--soft); margin: 6px 0 0; font-size: 14px; }
 
-  .step { display: grid; grid-template-columns: 84px 1fr; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
-  .num { font-size: 54px; font-weight: 200; line-height: 1; color: var(--line); }
+  .step { display: grid; grid-template-columns: 76px minmax(0, 1fr); margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  header + .step { border-top: 0; margin-top: 12px; padding-top: 10px; }
+  .num { font-size: 52px; font-weight: 200; line-height: 1; color: #c9c2b1; }
   .role { font-size: 13px; letter-spacing: .2em; color: var(--soft); }
-  .say { font-size: 24px; font-weight: 600; margin: 2px 0 12px; text-wrap: balance; }
+  .say { font-size: 21px; font-weight: 600; margin: 2px 0 12px; line-height: 1.45; text-wrap: balance; }
   .step.key .say { color: var(--accent); }
   .step.key .num { color: var(--accent); }
   .fact { margin: 0 0 8px; }
   .fact b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .tag { display: inline-block; font-size: 12px; padding: 0 7px; border: 1px solid var(--line); color: var(--soft); margin-right: 8px; vertical-align: 2px; }
+  .tag { display: inline-block; font-size: 12px; padding: 0 7px; border: 1px solid var(--line); color: var(--soft); vertical-align: 1px; }
   .tag.gap { border-color: var(--warn); color: var(--warn); }
 
-  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: center; }
-  th { font-weight: 500; font-size: 13px; color: var(--soft); }
-  th:first-child, td:first-child { text-align: left; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-variant-numeric: tabular-nums; font-size: 15px; background: #fbf9f4; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+  th { font-weight: 600; font-size: 13px; color: #4d534e; background: var(--head); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td[rowspan] { border-right: 1px solid var(--line); background: #f3efe5; }
+  td b[style] { color: var(--red); }
+  table.grp th[colspan], table.grp tr:nth-child(2) th:nth-child(2n+1), table.grp td:nth-child(2n) { border-left: 1px solid var(--line); }
+  table.eq { table-layout: fixed; }
+  table.sum tr:last-child td { background: #f3efe5; font-weight: 600; }
 
   .measure { margin-top: 16px; }
   .measure .say { font-size: 20px; margin-bottom: 6px; }
   .measure .idx { color: var(--accent); margin-right: 6px; }
 
-  details { margin-top: 6px; font-size: 14px; color: var(--soft); }
-  summary { cursor: pointer; width: fit-content; }
+  details { margin-top: 4px; font-size: 14px; color: var(--soft); }
+  details table { font-size: 14px; }
+  details th, details td { padding: 5px 10px; }
+  summary { cursor: pointer; width: fit-content; padding: 2px 0; }
+  summary:hover { color: var(--accent); }
   details ul { margin: 6px 0 0; padding-left: 20px; }
-  footer { margin-top: 48px; }
-  table.tiers { font-size: 14px; }
-  table.tiers th, table.tiers td { padding: 4px 8px; }
-  table.tiers td:first-child, table.tiers th:first-child { text-align: center; }
-  table.tiers td.g { border-right: 1px solid var(--line); font-size: 16px; }
-  table.tiers tr.hl td:not(.g) { background: #fbe9df; color: var(--warn); font-weight: 600; }
-  table.tiers tr.sum td { font-weight: 600; border-bottom: 2px solid var(--soft); }
+  details a { color: var(--accent); }
+  footer { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) { main { padding: 20px 14px 48px; } .step { grid-template-columns: 44px minmax(0, 1fr); } .num { font-size: 34px; } .step > div:last-child { overflow-x: auto; } }
 </style>
 </head>
 <body>
 <main>
-<div style="background:linear-gradient(135deg,#8f989c,#b9c0c3 55%,#a3abaf);border-radius:10px;padding:18px 24px;margin-bottom:28px;color:#fff">
-  <div style="font-size:24px;font-weight:700;letter-spacing:.5px">SP重点事项同步 12月18日</div>
-  <div style="font-size:15px;margin-top:8px;opacity:.95">数据截至 12-17（UTC+0 · 美元）</div>
+<div class="banner">
+  <div class="t">SP重点事项同步 12月18日</div>
+  <div class="s">数据截至 12-17（UTC+0 · 美元）</div>
 </div>
 <header>
   <h1>结论：SP的K值低于W3，主因之一是低档（5美金以下）付费用户占比高</h1>
@@ -123,7 +135,7 @@
     <div class="role">分档</div>
     <div class="say">分档付费留存：SP低档位付费用户占比高，拉低整体付费留存</div>
     <p class="fact"><b>次结论：同一付费档位下，SP的付费30留并不比W3低</b></p>
-    <table>
+    <table class="grp sum">
       <tr><th rowspan="2">开服头 7 天付费金额</th><th colspan="2">SP</th><th colspan="2">W3</th><th colspan="2">ROK</th></tr>
       <tr><th>人数占比</th><th>第 30 天付费留存</th><th>人数占比</th><th>第 30 天付费留存</th><th>人数占比</th><th>第 30 天付费留存</th></tr>
       <tr><td>0.99 美元</td><td><b style="color:#c8281e">41.9%</b></td><td>12.2%</td><td><b style="color:#c8281e">28.7%</b></td><td>7.2%</td><td>43.3%</td><td>13.9%</td></tr>
@@ -163,7 +175,7 @@
   </div>
 </section>
 
-<header style="margin-top:48px">
+<header>
   <h1>措施：提升更高付费档位转化，及部分商业化同时承载活跃和留存</h1>
 </header>
 
@@ -172,7 +184,7 @@
   <div>
     <div class="role">计费点</div>
     <div class="say">计费点购买分布：SP高档位购买分布低于W3及ROK</div>
-    <table id="t4">
+    <table id="t4" class="eq">
       <tr><th>计费点(美元)</th><th>SP 购买率</th><th>W3 购买率</th><th>ROK 购买率</th></tr>
       <tr><td>0.99</td><td>72.6%</td><td>66.7%</td><td>88.1%</td></tr>
       <tr><td>1.99</td><td>4.1%</td><td>47.2%</td><td>0.8%</td></tr>
@@ -258,6 +270,7 @@
   <div>
     <div class="role">礼包与付费留存</div>
     <div class="say">通行证对应头 7 天留存，月卡对应第 7 到 30 天留存</div>
+    <p class="fact"><b>核心结论：通行证除对付费外，对留存有明显提升(第 7 天付费留存 56.3%，两款都没买 46.3%)</b></p>
     <table>
       <tr><th>W3 头 7 天买了什么(5~20 美元档)</th><th>角色数</th><th>第 7 天付费留存</th><th>第 7 天仍登录者的第 30 天</th></tr>
       <tr><td style="text-align:left">两款都没买</td><td>6,281</td><td>46.3%</td><td>41.9%</td></tr>
@@ -284,11 +297,11 @@
     <div class="role">探讨</div>
     <div class="say" style="white-space:nowrap">部分商业化同时承载活跃、留存与长期目标</div>
     <table>
-      <tr><th>类别</th><th>具体形式</th><th>买后玩家要做什么</th><th>预期影响的时段</th><th>SP是否有提升空间</th></tr>
-      <tr><td style="white-space:nowrap">一次到账</td><td style="white-space:nowrap">每日特惠/货币直购<br>商城礼包</td><td>无</td><td>不影响留存</td><td style="text-align:left">空间小：SP 4.99 美元档已以此类为主(每日特惠 12.8%)</td></tr>
-      <tr><td style="white-space:nowrap">按进度兑现</td><td>通行证</td><td>完成任务、升级才能领</td><td>通行证有效期内</td><td style="text-align:left">有：4.99 美元档 SP 无通行证，W3 通行证一档 38.7%</td></tr>
-      <tr><td style="white-space:nowrap">按天兑现</td><td>月卡、周卡</td><td>每天登录领取</td><td>月卡、周卡的有效期内</td><td style="text-align:left">有：SP 月卡 8.1%，W3 小月卡 11.4%</td></tr>
-      <tr><td style="white-space:nowrap">按长期目标兑现</td><td style="white-space:nowrap">曼德尔砖皮<br>王者荣耀水晶</td><td>长期登录并推进进程，逐步累积到目标</td><td>第 30 天以后</td><td style="text-align:left"><span class="tag gap">未测得</span></td></tr>
+      <tr><th>类别</th><th>形式参考</th><th>买后玩家要做什么</th><th>预期影响的时段</th><th>SP是否有提升空间</th></tr>
+      <tr><td style="white-space:nowrap">一次到账</td><td style="white-space:nowrap">每日特惠、货币直购、商城礼包</td><td style="white-space:nowrap">无</td><td style="white-space:nowrap">不影响留存</td><td style="white-space:nowrap">空间小</td></tr>
+      <tr><td style="white-space:nowrap">按进度和活跃兑现</td><td style="white-space:nowrap">通行证</td><td style="white-space:nowrap">完成任务、升级才能领</td><td style="white-space:nowrap">通行证有效期内</td><td style="white-space:nowrap"><b style="color:#c8281e">有</b></td></tr>
+      <tr><td style="white-space:nowrap">按天兑现</td><td style="white-space:nowrap">月卡、周卡</td><td style="white-space:nowrap">每天登录领取</td><td style="white-space:nowrap">月卡、周卡的有效期内</td><td style="white-space:nowrap">空间小</td></tr>
+      <tr><td style="white-space:nowrap">按长期目标兑现</td><td style="white-space:nowrap">曼德尔砖皮、荣耀水晶</td><td style="white-space:nowrap">长期登录并推进进程，逐步累积到目标</td><td style="white-space:nowrap">长期活跃</td><td style="white-space:nowrap">待定</td></tr>
     </table>
   </div>
 </section>
@@ -296,6 +309,7 @@
 <footer>
   <details id="log"><summary>更新记录</summary>
     <ul>
+      <li>2026-12-19 00:30　全页版式统一(表头底色、内容居中、分组线)；第 7 环表按新稿更新。</li>
       <li>2026-12-18 23:30　新增第 5 环分计费点对比、第 7 环展望；第 3 环加入 ROK。</li>
       <li>2026-12-18 22:20　新增第 4 环「计费点分布」；删去两句 K 值对比与版本时间。</li>
       <li>2026-12-18 21:30　页顶新增标题「SP重点事项同步」。</li>
